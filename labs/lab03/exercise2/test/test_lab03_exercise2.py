@@ -69,6 +69,8 @@ def load_module():
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             run_with_time_limit(lambda: spec.loader.exec_module(module), EXERCISE + ".py")
+    except (KeyboardInterrupt, SystemExit) as error:
+        stop(f"{EXERCISE}.py did not run: {type(error).__name__}: {error}")
     except Exception as error:
         if uses_input(error):
             stop(f"{EXERCISE}.py uses input() - remove it, the tests give your function its values")
